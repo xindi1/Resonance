@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17151f">
+<title>Resonance</title>
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+<header class="hero">
+<div>
+<p class="eyebrow">Private Relational Intelligence</p>
+<h1>Resonance</h1>
+<p class="subtitle">Local-only mapping of connection, attraction, energy, authenticity, and relational patterns.</p>
+</div>
+<button id="themeBtn" class="icon-btn">◐</button>
+</header>
+
+<nav class="tabs">
+<button class="tab active" data-tab="today">Today</button>
+<button class="tab" data-tab="people">People</button>
+<button class="tab" data-tab="log">Log</button>
+<button class="tab" data-tab="timeline">Timeline</button>
+<button class="tab" data-tab="insights">Insights</button>
+<button class="tab" data-tab="data">Data</button>
+</nav>
+
+<main>
+<section id="today" class="panel active">
+<div class="grid-3">
+<div class="metric card"><span id="personCount">0</span><small>people</small></div>
+<div class="metric card"><span id="activeCount">0</span><small>active</small></div>
+<div class="metric card"><span id="weekInteractions">0</span><small>7 days</small></div>
+</div>
+
+<div class="card">
+<h2>Quick Add Person</h2>
+<div class="stack">
+<input id="quickName" placeholder="Name or alias">
+<div class="two">
+<select id="quickStatus"><option>Curious</option><option selected>Potential</option><option>Active</option><option>Romantic</option><option>Platonic</option><option>Reconnected</option><option>Complicated</option><option>Dormant</option><option>Closed</option></select>
+<select id="quickEnergy"><option>Energizing</option><option selected>Neutral</option><option>Grounding</option><option>Desired</option><option>Curious</option><option>Mixed</option><option>Anxious</option><option>Depleted</option><option>Unseen</option></select>
+</div>
+<button id="quickAddPersonBtn" class="primary">Add Person</button>
+</div>
+</div>
+
+<div class="card"><h2>Active Connections</h2><div id="activeConnections" class="list"></div></div>
+<div class="card"><h2>Recent Signals</h2><div id="recentSignals" class="list"></div></div>
+</section>
+
+<section id="people" class="panel">
+<div class="card">
+<div class="row"><h2>People</h2><input id="peopleSearch" class="search" placeholder="Search"></div>
+<div class="filter-row">
+<button class="filter active" data-status="All">All</button>
+<button class="filter" data-status="Active">Active</button>
+<button class="filter" data-status="Potential">Potential</button>
+<button class="filter" data-status="Curious">Curious</button>
+<button class="filter" data-status="Complicated">Complicated</button>
+<button class="filter" data-status="Dormant">Dormant</button>
+</div>
+<div id="peopleList" class="list"></div>
+</div>
+</section>
+
+<section id="log" class="panel">
+<div class="card">
+<h2>Add / Update Person</h2>
+<div class="stack">
+<input id="personName" placeholder="Name or alias">
+<input id="city" placeholder="City / place context">
+<textarea id="context" placeholder="Context: how you know them, relational background, why they matter"></textarea>
+<div class="two">
+<select id="status"><option>Active</option><option selected>Potential</option><option>Curious</option><option>Romantic</option><option>Platonic</option><option>Reconnected</option><option>Complicated</option><option>Dormant</option><option>Closed</option></select>
+<select id="energyEffect"><option>Energizing</option><option selected>Neutral</option><option>Grounding</option><option>Desired</option><option>Curious</option><option>Mixed</option><option>Anxious</option><option>Depleted</option><option>Unseen</option></select>
+</div>
+<label class="field-label">Alignment / resonance</label>
+<input id="alignment" type="range" min="1" max="5" value="3">
+<div class="scale-labels"><span>Low</span><span>Medium</span><span>High</span></div>
+<label class="field-label">Authenticity around them</label>
+<input id="authenticity" type="range" min="1" max="5" value="3">
+<div class="scale-labels"><span>Guarded</span><span>Mixed</span><span>Fully self</span></div>
+<input id="tags" placeholder="Tags: attraction, travel, reconnection, unresolved">
+<button id="savePersonBtn" class="primary">Save Person</button>
+</div>
+</div>
+
+<div class="card">
+<h2>Log Interaction / Signal</h2>
+<div class="stack">
+<select id="interactionPerson"></select>
+<label class="field-label" for="interactionDate">Date</label>
+<input id="interactionDate" class="date-input" type="date">
+<select id="interactionType"><option>Text</option><option>Call</option><option>In-person</option><option>Date</option><option>Dream</option><option>Insight</option><option>Conflict</option><option>Reconnection</option><option>Flirtation</option><option>Travel</option><option>Collaboration</option><option>Other</option></select>
+<div class="two">
+<select id="interactionEnergy"><option>Energizing</option><option selected>Neutral</option><option>Grounding</option><option>Desired</option><option>Curious</option><option>Mixed</option><option>Anxious</option><option>Depleted</option><option>Unseen</option></select>
+<select id="communicationQuality"><option selected>Fluid</option><option>Reciprocal</option><option>Uneven</option><option>Effortful</option><option>Avoidant</option><option>Unclear</option></select>
+</div>
+<textarea id="interactionNote" placeholder="What happened? What did you notice?"></textarea>
+<button id="saveInteractionBtn" class="primary">Save Signal</button>
+</div>
+</div>
+</section>
+
+<section id="timeline" class="panel">
+<div class="card">
+<div class="row"><h2>Timeline</h2><input id="timelineSearch" class="search" placeholder="Search"></div>
+<div id="timelineList" class="list"></div>
+</div>
+</section>
+
+<section id="insights" class="panel">
+<div class="grid-2">
+<div class="metric card"><span id="highResCount">0</span><small>high resonance</small></div>
+<div class="metric card"><span id="needsReviewCount">0</span><small>mixed / draining</small></div>
+</div>
+<div class="card"><h2>Energy Pattern</h2><div id="energyPattern" class="list"></div></div>
+<div class="card"><h2>Status Pattern</h2><div id="statusPattern" class="list"></div></div>
+<div class="card"><blockquote>Observe resonance. Do not force conclusions.</blockquote></div>
+</section>
+
+<section id="data" class="panel">
+<div class="card">
+<h2>Local Data</h2>
+<p class="muted">This prototype is local-only. No accounts, no cloud, no analytics.</p>
+<div class="button-grid">
+<button id="exportBtn" class="primary">Export JSON</button>
+<label for="importFile" class="ghost file-label">Import JSON</label>
+<input id="importFile" type="file" accept="application/json" hidden>
+<button id="resetBtn" class="danger">Reset</button>
+</div>
+</div>
+<div class="card"><h2>Use Ethic</h2><p class="muted">This is an observational archive for personal clarity, not a conquest system. Track people with dignity, consent, and discretion.</p></div>
+</section>
+</main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

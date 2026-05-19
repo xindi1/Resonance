@@ -1,0 +1,10 @@
+{
+  "name": "Resonance",
+  "short_name": "Resonance",
+  "description": "Private local-first relational intelligence tracker.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f5f1ea",
+  "theme_color": "#17151f"
+}
